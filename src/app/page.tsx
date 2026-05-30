@@ -13,17 +13,29 @@ export default async function Home() {
     <div className="flex flex-col bg-brand-cream">
       {/* Hero Section */}
       <section className="relative w-full h-[600px] md:h-[800px] bg-brand-dark flex flex-col justify-center overflow-hidden">
-        {/* Hero Background Image */}
+        {/* Hero Image Background with Premium Gradient Overlay */}
         <div className="absolute inset-0 z-0">
-          <Image src="/assets/hero_img.jpg" alt="Hero" fill className="object-cover object-right md:object-center" priority />
-          {/* Dark gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+          <Image 
+            src="/assets/hero_img.jpg" 
+            alt="Hero Background" 
+            fill 
+            className="object-cover object-center opacity-40 mix-blend-luminosity" 
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/50"></div>
         </div>
 
-        {/* Top Right Logo Watermark */}
-        <div className="absolute top-8 right-8 z-20 hidden md:block opacity-60">
-          {/* Using standard img to avoid Next.js build errors if logo.png is missing */}
-          <img src="/assets/logo.png" alt="GD Fashion Logo" className="h-16 w-auto object-contain" />
+        {/* Abstract watermark */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.02] pointer-events-none overflow-hidden z-0">
+          <span className="text-[300px] font-serif font-bold text-brand-gold whitespace-nowrap">GD Fashion</span>
+        </div>
+        
+        {/* Top Right Logo */}
+        <div className="absolute top-8 right-8 md:top-12 md:right-12 z-20">
+          <span className="text-2xl md:text-3xl font-serif text-white tracking-tight drop-shadow-md">
+            GD <span className="text-brand-gold italic">Fashion</span>
+          </span>
         </div>
         
         <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-8 lg:px-12 relative z-10">
@@ -33,25 +45,25 @@ export default async function Home() {
               <span className="text-brand-gold text-sm tracking-[0.2em] font-semibold">NEW COLLECTION 2026</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-[1.1]">
+            <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-[1.1] drop-shadow-lg">
               Elegance <br />
               <span className="text-brand-gold italic">Redefined.</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-lg leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-lg leading-relaxed drop-shadow-md">
               Discover a curated collection of premium ethnic and contemporary apparel. Where timeless tradition meets modern luxury.
             </p>
             
             <div className="flex flex-wrap gap-4">
               <Link 
                 href="/search"
-                className="inline-block bg-brand-gold text-brand-dark font-bold tracking-widest text-sm px-8 py-4 hover:bg-[#d4b05a] transition-colors"
+                className="inline-block bg-brand-gold text-brand-dark font-bold tracking-widest text-sm px-8 py-4 hover:bg-[#d4b05a] transition-colors shadow-lg"
               >
                 SHOP COLLECTION
               </Link>
               <Link 
                 href="/search"
-                className="inline-block bg-transparent border border-gray-600 text-white font-bold tracking-widest text-sm px-8 py-4 hover:border-white transition-colors"
+                className="inline-block bg-transparent border border-gray-400 text-white font-bold tracking-widest text-sm px-8 py-4 hover:border-brand-gold hover:text-brand-gold transition-colors"
               >
                 EXPLORE LOOKBOOK
               </Link>

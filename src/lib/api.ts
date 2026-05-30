@@ -50,3 +50,13 @@ export async function searchProducts(query: string, params?: { limit?: number; s
   
   return res.json();
 }
+
+export async function getProduct(id: string | number): Promise<Product> {
+  const res = await fetch(`${BASE_URL}/products/${id}`);
+  
+  if (!res.ok) {
+    throw new Error(`Failed to fetch product with id: ${id}`);
+  }
+  
+  return res.json();
+}
